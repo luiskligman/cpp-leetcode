@@ -1,15 +1,13 @@
-#include <bits/stdc++.h>
-using namespace std;
-
 class Solution {
 public:
     vector<vector<int>> combinationSum(vector<int>& candidates, int target) {
-        vector<vector<int>> res;
-        vector<int> curr; // use curr as a stack
+        vector<vector<int>> res{};
+        vector<int> s{}; // use the vector as a stack. using vector over a stack
+                         // to easily appened to res
 
         function<void(int, int)> dfs = [&](int i, int total) {
             if (total == target) {
-                res.push_back(curr);
+                res.push_back(s);
                 return;
             }
 
@@ -17,16 +15,17 @@ public:
                 return;
             }
 
-            // path where we include
-            curr.push_back(candidates[i]);
+            // paths containing i
+            s.push_back(candidates[i]);
             dfs(i, total + candidates[i]);
+            s.pop_back();
 
-            // path where we dont include and restrict the use of the curr
-            // element
-            curr.pop_back();
-            dfs(i + 1, total);
+            // path containg i + 1
+            dfs(i + 1, total); // dont include current value in total, skip
+                               // over, hence not adding to total and only
+                               // incrementing the index pointer i
         };
-    
+
         dfs(0, 0);
         return res;
     }
